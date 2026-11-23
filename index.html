@@ -164,16 +164,34 @@
         </p>
       </div>
 
-      <!-- Floating photo scenes (built by sides.js) -->
+      <!-- AI laptop (left) + floating photo cards (right) — driven by sides.js -->
       <div class="hero__sides" id="heroSides">
         <div class="side side--left">
           <div class="side__scroll"><div class="side__float">
-            <svg class="side__svg" id="sideLeft" viewBox="0 0 260 340" role="img" aria-label="ילד מושך בחבל ומרים וילון שחושף תמונות פרויקטים"></svg>
+            <div class="laptop" id="laptop">
+              <div class="laptop__screen">
+                <div class="laptop__display">
+                  <div class="ai-head">
+                    <span class="ai-orb" aria-hidden="true"></span>
+                    <span class="ai-name">עוזר AI</span>
+                    <span class="ai-status" aria-hidden="true"></span>
+                  </div>
+                  <div class="ai-chat" id="aiChat" aria-live="off"></div>
+                  <div class="ai-input" aria-hidden="true"><span>שאלו כל דבר…</span><i></i></div>
+                </div>
+              </div>
+              <div class="laptop__base" aria-hidden="true"></div>
+            </div>
           </div></div>
         </div>
         <div class="side side--right">
           <div class="side__scroll"><div class="side__float">
-            <svg class="side__svg" id="sideRight" viewBox="0 0 260 340" role="img" aria-label="ילד צובע קיר ברולר וחושף תמונות פרויקטים"></svg>
+            <div class="stack" id="photoStack" aria-hidden="true">
+              <figure class="pcard" data-pos="2"><img alt="" /></figure>
+              <figure class="pcard" data-pos="1"><img alt="" /></figure>
+              <figure class="pcard" data-pos="0"><img alt="" /></figure>
+              <span class="focus" id="focus"><i></i><i></i><i></i><i></i></span>
+            </div>
           </div></div>
         </div>
       </div>
