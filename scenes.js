@@ -73,8 +73,11 @@
         bob.setAttribute('transform', `translate(${dx} ${dy}) rotate(${rot})`);
       },
       tilt(a) { head.setAttribute('transform', `rotate(${a} ${hx} ${hy + 8})`); },
+      place(x, y, rot = 0, flip = o.flip) {
+        g.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${flip ? -s : s} ${s})`);
+      },
     };
-    g.setAttribute('transform', `translate(${o.x} ${o.y}) scale(${o.flip ? -s : s} ${s})`);
+    k.place(o.x, o.y);
     k.arm('f', -4, 12);
     k.arm('b', 4, 12);
     // click a kid → happy hop (and don't trigger the slide replay)
@@ -82,6 +85,9 @@
     kids.push(k);
     return k;
   }
+
+  // shared with sides.js (kids registered here also get idle breathing + click hops)
+  window.Amnuti = { makeKid, el };
 
   /* =========================================================
      ת — CLASS BOARD

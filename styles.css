@@ -391,6 +391,78 @@ button { font: inherit; color: inherit; }
 
 .spark { pointer-events: none; }
 
+/* ---------- Floating side photo scenes (first screen) ---------- */
+:root { --side-w: clamp(190px, 16.5vw, 280px); --frame-line: #e2e2e7; --shadow-floor: rgba(0, 0, 0, 0.12); }
+[data-theme='dark'] { --frame-line: #2c2c30; --shadow-floor: rgba(255, 255, 255, 0.06); }
+
+.hero__sides { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.side {
+  position: absolute;
+  top: 52%;
+  width: var(--side-w);
+  pointer-events: auto;
+  opacity: 0;
+}
+.side--left { left: clamp(16px, 2.6vw, 56px); animation: sideInL 1.3s var(--ease) 1.2s forwards; }
+.side--right { right: clamp(16px, 2.6vw, 56px); animation: sideInR 1.3s var(--ease) 1.4s forwards; }
+@keyframes sideInL { from { opacity: 0; transform: translate(-80px, -50%) rotate(-6deg); filter: blur(8px); } to { opacity: 1; transform: translate(0, -50%); filter: none; } }
+@keyframes sideInR { from { opacity: 0; transform: translate(80px, -50%) rotate(6deg); filter: blur(8px); } to { opacity: 1; transform: translate(0, -50%); filter: none; } }
+.side__scroll { will-change: transform, opacity; }
+.side__float { animation: floaty 7s ease-in-out infinite alternate; }
+.side--right .side__float { animation-duration: 8s; animation-delay: -3s; }
+@keyframes floaty {
+  0% { transform: translateY(0) rotate(-1.2deg); }
+  100% { transform: translateY(-16px) rotate(1.2deg); }
+}
+.side__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.14));
+  transition: transform 0.6s var(--ease);
+}
+[data-theme='dark'] .side__svg { filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.7)); }
+.frame-back { fill: var(--card); stroke: var(--frame-line); stroke-width: 1.5; transition: fill 0.5s; }
+.photo-bg { fill: var(--bg-3); }
+.side-shadow { fill: var(--shadow-floor); }
+.hang-string { fill: none; stroke: var(--ink-3); stroke-width: 1.1; }
+.nail { fill: var(--ink-3); }
+.valance { fill: #4a1a4d; }
+.gold { fill: none; stroke: #f7c548; stroke-width: 2.5; stroke-linecap: round; }
+.fringe { fill: none; stroke: #f7c548; stroke-width: 4; stroke-dasharray: 1.4 2.4; }
+.twinkle { fill: #f7c548; }
+.pulley { fill: var(--metal); stroke: var(--ink-3); stroke-width: 1.2; }
+.rope { fill: none; stroke: #c8a165; stroke-width: 3.2; stroke-dasharray: 5 2.5; }
+.tassel { fill: #f7c548; }
+.tape { fill: rgba(247, 197, 72, 0.7); }
+.tray { fill: var(--metal); }
+.pole { fill: none; stroke: var(--wood); stroke-width: 3; stroke-linecap: round; }
+.roller-frame { fill: none; stroke: var(--metal); stroke-width: 2.4; stroke-linecap: round; }
+.roller-head { stroke: rgba(0, 0, 0, 0.18); stroke-width: 1; }
+
+@media (min-width: 1200px) {
+  .hero__logo-wrap { width: min(820px, calc(100vw - 2 * (var(--side-w) + 72px))); }
+  .hero__title { font-size: clamp(44px, 5.6vw, 100px); }
+  .hero__sub { max-width: 540px; }
+}
+@media (max-width: 1199px) {
+  .hero__sides {
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: clamp(10px, 4vw, 40px);
+    margin-top: 28px;
+    direction: ltr; /* keep the curtain on the left, roller on the right */
+    width: 100%;
+  }
+  .side { position: relative; top: auto; left: auto; right: auto; width: min(42vw, 240px); }
+  .side--left { animation: sideUp 1.1s var(--ease) 1.3s forwards; }
+  .side--right { animation: sideUp 1.1s var(--ease) 1.45s forwards; }
+  .hero__title { margin-top: 36px; }
+}
+@keyframes sideUp { from { opacity: 0; transform: translateY(30px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
 /* ---------- Learning scenes inside the letters ---------- */
 :root {
   --board-bg: #fbfbfd;
