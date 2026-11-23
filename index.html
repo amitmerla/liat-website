@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>אמנותי · ליאת פלד | עיצוב והפקת סביבה לימודית</title>
+  <meta name="description" content="ליאת פלד – אמנותי. עיצוב בית ספר, עיצוב סביבה לימודית ומרחבי למידה." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Set theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__brand" aria-label="אמנותי – לראש העמוד">
+        <svg class="mini-logo" viewBox="40 40 930 220" aria-hidden="true"><use href="#logo-letters" /></svg>
+      </a>
+
+      <nav class="nav__links" aria-label="ניווט ראשי">
+        <a href="#about">אודותי</a>
+        <a href="#projects">הפרויקטים שלי</a>
+        <a href="#process">איך זה עובד</a>
+        <a href="#m21">מרחב למידה M21</a>
+        <a href="#contact">צור קשר</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="מצב כהה">
+          <span class="theme-toggle__track">
+            <span class="theme-toggle__thumb">
+              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+            </span>
+          </span>
+        </button>
+        <a class="btn btn--small btn--primary nav__cta" href="tel:0546549079">054-6549079</a>
+        <button class="burger" id="burger" type="button" aria-label="תפריט" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav__sheet" id="sheet">
+      <a href="#about">אודותי</a>
+      <a href="#projects">הפרויקטים שלי</a>
+      <a href="#process">איך זה עובד</a>
+      <a href="#m21">מרחב למידה M21</a>
+      <a href="#contact">צור קשר</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__logo-wrap" id="heroLogoWrap">
+        <svg class="hero-logo" id="heroLogo" viewBox="20 0 970 300" role="img" aria-label="אמנותי – ליאת פלד">
+          <defs>
+            <!-- Each letter is a "track": thick ink stroke with a thin gap cut out of the middle -->
+            <g id="logo-letters" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g class="ink" stroke="currentColor" stroke-width="17" mask="url(#gapMask)">
+                <!-- א -->
+                <path class="L" pathLength="1" d="M 832 66 L 958 236" />
+                <path class="L" pathLength="1" d="M 950 64 V 112 Q 950 146 916 146 H 905" />
+                <path class="L" pathLength="1" d="M 834 236 V 192 Q 834 160 866 160 H 872" />
+                <!-- מ -->
+                <path class="L" pathLength="1" d="M 692 236 H 762 Q 792 236 792 206 V 96 Q 792 64 760 64 H 716 Q 662 64 662 124 V 236" />
+                <!-- נ -->
+                <path class="L" pathLength="1" d="M 548 64 H 592 Q 622 64 622 96 V 206 Q 622 236 592 236 H 540" />
+                <!-- ו -->
+                <path class="L" pathLength="1" d="M 470 64 H 488 Q 500 64 500 78 V 236" />
+                <!-- ת  (the slide!) -->
+                <path class="L" id="tav" pathLength="1" d="M 430 236 V 96 Q 430 64 398 64 H 304 Q 274 64 266 94 L 238 200 Q 228 236 190 236 H 176" />
+                <!-- י׳ -->
+                <path class="L" pathLength="1" d="M 140 64 H 104 Q 92 64 92 76 V 120 H 128" />
+              </g>
+            </g>
+            <mask id="gapMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="300">
+              <rect x="0" y="0" width="1000" height="300" fill="#fff" />
+              <g fill="none" stroke="#000" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 832 66 L 958 236" />
+                <path d="M 950 64 V 112 Q 950 146 916 146 H 905" />
+                <path d="M 834 236 V 192 Q 834 160 866 160 H 872" />
+                <path d="M 692 236 H 762 Q 792 236 792 206 V 96 Q 792 64 760 64 H 716 Q 662 64 662 124 V 236" />
+                <path d="M 548 64 H 592 Q 622 64 622 96 V 206 Q 622 236 592 236 H 540" />
+                <path d="M 470 64 H 488 Q 500 64 500 78 V 236" />
+                <path d="M 430 236 V 96 Q 430 64 398 64 H 304 Q 274 64 266 94 L 238 200 Q 228 236 190 236 H 176" />
+                <path d="M 140 64 H 104 Q 92 64 92 76 V 120 H 128" />
+              </g>
+            </mask>
+          </defs>
+
+          <use href="#logo-letters" class="hero-logo__ink" />
+
+          <!-- Colour accents running inside the tracks (like the original logo) -->
+          <g class="accents" fill="none" stroke-width="5" stroke-linecap="round">
+            <path class="acc acc--orange" pathLength="1" d="M 832 66 L 958 236" />
+            <path class="acc acc--purple" pathLength="1" d="M 692 236 H 762 Q 792 236 792 206 V 96 Q 792 64 760 64 H 716 Q 662 64 662 124 V 236" />
+            <path class="acc acc--blue"   pathLength="1" d="M 548 64 H 592 Q 622 64 622 96 V 206 Q 622 236 592 236 H 540" />
+            <path class="acc acc--green"  pathLength="1" d="M 470 64 H 488 Q 500 64 500 78 V 236" />
+            <path class="acc acc--purple" pathLength="1" d="M 140 64 H 104 Q 92 64 92 76 V 120 H 128" />
+            <!-- the slide trail follows the kid -->
+            <path class="acc acc--trail" id="trail" pathLength="1" d="M 430 236 V 96 Q 430 64 398 64 H 304 Q 274 64 266 94 L 238 200 Q 228 236 190 236 H 176" />
+          </g>
+
+          <!-- Little learning worlds inside the letters (built by scenes.js) -->
+          <g id="scenes"></g>
+
+          <!-- Ladder on the ת's right leg -->
+          <g class="ladder" id="ladder" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <path d="M 446 222 H 462 M 446 198 H 462 M 446 174 H 462 M 446 150 H 462 M 446 126 H 462 M 446 102 H 462 M 446 78 H 462" />
+            <path d="M 462 236 V 70" />
+          </g>
+
+          <!-- Invisible path the kid actually rides (offset to sit on top of the track) -->
+          <path id="ride" fill="none" stroke="none" d="M 410 55.5 H 304 Q 266 55.5 257.8 92 L 229.8 198 Q 222 227.5 190 227.5 H 166" />
+
+          <!-- Ground sparkles -->
+          <g id="sparkles"></g>
+
+          <!-- The kid -->
+          <g id="kid" class="kid" transform="translate(470 236)">
+            <g id="kidInner">
+              <!-- standing pose -->
+              <g class="pose pose--stand" id="poseStand">
+                <path class="kid-leg" d="M -4 0 L -1 -15 M 4 0 L 1 -15" />
+                <rect class="kid-shirt" x="-6.5" y="-31" width="13" height="18" rx="5" />
+                <path class="kid-arm" id="armL" d="M -4 -27 L -11 -18" />
+                <path class="kid-arm" id="armR" d="M 4 -27 L 11 -36" />
+                <circle class="kid-head" cx="0" cy="-40" r="8.5" />
+                <path class="kid-hair" d="M -8.6 -41 Q -8 -51 0 -50.5 Q 9 -50 8.6 -41 Q 4 -46 -2 -44 Q -6 -43 -8.6 -41 Z" />
+                <circle class="kid-eye" cx="-3.4" cy="-40" r="1.1" />
+                <path class="kid-smile" d="M -6 -36 Q -4 -34 -2 -35.5" />
+              </g>
+              <!-- sliding pose: sitting, legs forward (to the left), arms up -->
+              <g class="pose pose--slide" id="poseSlide">
+                <path class="kid-leg" d="M 0 -2 L -16 -3 L -20 -9" />
+                <rect class="kid-shirt" x="-6" y="-24" width="12" height="20" rx="5" />
+                <path class="kid-arm" d="M -3 -20 L -9 -36 M 3 -20 L 10 -34" />
+                <circle class="kid-head" cx="-1" cy="-33" r="8.5" />
+                <path class="kid-hair" d="M -9.6 -34 Q -9 -44 -1 -43.5 Q 8 -43 7.6 -34 Q 3 -39 -3 -37 Q -7 -36 -9.6 -34 Z" />
+                <circle class="kid-eye" cx="-4.4" cy="-33" r="1.1" />
+                <ellipse class="kid-mouth" cx="-6" cy="-28.5" rx="1.8" ry="2.2" />
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <p class="hero__tagline reveal-hero">
+          <span>ליאת פלד</span><i class="bar" aria-hidden="true"></i><span>עיצוב והפקת סביבה לימודית</span>
+        </p>
+      </div>
+
+      <h1 class="hero__title reveal-hero">מרחבים <span class="grad">שמלמדים.</span></h1>
+      <p class="hero__sub reveal-hero">עיצוב בית ספר, סביבות למידה ומרחבים שמעוררים סקרנות – מהסקיצה הראשונה ועד ההתקנה.</p>
+      <div class="hero__ctas reveal-hero">
+        <a href="#projects" class="btn btn--primary">לפרויקטים</a>
+        <a href="#contact" class="btn btn--ghost">דברו איתי <span class="arrow">←</span></a>
+      </div>
+
+      <button class="replay" id="replay" type="button" aria-label="הפעל שוב את המגלשה">
+        <span>עוד פעם!</span>
+      </button>
+
+      <a href="#reveal" class="scroll-cue" aria-label="גלילה למטה"><span></span></a>
+    </section>
+
+    <!-- ============ EXPANDING IMAGE (Apple style) ============ -->
+    <section class="expand" id="reveal">
+      <div class="expand__sticky">
+        <div class="expand__frame" id="expandFrame">
+          <img src="assets/img/m1.jpg" alt="מרחב למידה בעיצוב חלל – כיתת מחשבים" />
+          <div class="expand__shade"></div>
+          <div class="expand__copy" id="expandCopy">
+            <p class="eyebrow eyebrow--light">סביבה לימודית</p>
+            <h2>כל קיר מספר סיפור.</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container">
+        <p class="eyebrow reveal">כמה מילים על עצמי</p>
+        <div class="about__grid">
+          <article class="tile reveal">
+            <span class="tile__icon tile__icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5"/></svg>
+            </span>
+            <h3>בוגרת המדרשה לאמנות</h3>
+            <p>ברמת השרון.</p>
+          </article>
+          <article class="tile reveal">
+            <span class="tile__icon tile__icon--orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </span>
+            <h3>ותק רב בהוראה ובהדרכה</h3>
+            <p>ניסיון עשיר בעבודה בתוך בתי ספר.</p>
+          </article>
+          <article class="tile reveal">
+            <span class="tile__icon tile__icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
+            </span>
+            <h3>מוניטין רב</h3>
+            <p>בתחום עיצוב סביבה לימודית.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAGIC (scroll word highlight) ============ -->
+    <section class="section magic" id="magic">
+      <div class="container container--narrow">
+        <p class="eyebrow reveal">מהו סוד הקסם שלי</p>
+        <p class="magic__text" id="magicText">סוד הקסם שלי הוא בכך שאני אוהבת את מה שאני עושה. בעיצוב שלי ניכרת מקצועיות, הקשבה ללקוח והפנמת צרכיו.</p>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal">הפרויקטים שלי</p>
+            <h2 class="h2 reveal">מרחבים שכבר <span class="grad">מעוררים השראה.</span></h2>
+          </div>
+          <div class="carousel-ctrls reveal">
+            <button class="round-btn" id="prev" type="button" aria-label="הקודם">→</button>
+            <button class="round-btn" id="next" type="button" aria-label="הבא">←</button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel" id="carousel" tabindex="0" aria-label="גלריית פרויקטים">
+        <figure class="card"><img loading="lazy" src="assets/img/m2.jpg" alt="פרויקט סביבה לימודית" /></figure>
+        <figure class="card"><img loading="lazy" src="assets/img/m3.jpg" alt="פרויקט סביבה לימודית" /></figure>
+        <figure class="card"><img loading="lazy" src="assets/img/m4.jpg" alt="פרויקט סביבה לימודית" /></figure>
+        <figure class="card"><img loading="lazy" src="assets/img/m5.jpg" alt="פרויקט סביבה לימודית" /></figure>
+        <figure class="card"><img loading="lazy" src="assets/img/m6.jpg" alt="פרויקט סביבה לימודית" /></figure>
+        <figure class="card"><img loading="lazy" src="assets/img/m7.jpg" alt="פרויקט סביבה לימודית" /></figure>
+        <figure class="card"><img loading="lazy" src="assets/img/m8.jpg" alt="פרויקט סביבה לימודית" /></figure>
+        <figure class="card"><img loading="lazy" src="assets/img/m9.jpg" alt="פרויקט סביבה לימודית" /></figure>
+        <figure class="card"><img loading="lazy" src="assets/img/m10.jpg" alt="פרויקט סביבה לימודית" /></figure>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section process" id="process">
+      <div class="container">
+        <p class="eyebrow reveal">איך זה עובד</p>
+        <h2 class="h2 reveal">שלושה שלבים. <span class="muted">אפס כאב ראש.</span></h2>
+        <div class="steps" id="steps">
+          <div class="steps__line"><span id="stepsFill"></span></div>
+          <article class="step reveal">
+            <span class="step__num">01</span>
+            <h3>היכרות</h3>
+            <p>היכרות עם המנהלת והצוות, לקביעת מטרות, תכנים ויעדים.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step__num">02</span>
+            <h3>סקיצות ורעיונות</h3>
+            <p>הגשת סקיצות ורעיונות בדו ותלת מימד.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step__num">03</span>
+            <h3>הובלה והתקנה</h3>
+            <p>על ידי אנשי מקצוע מיומנים, בהנחייתי ובפיקוח שלי.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ M21 (Tesla full-bleed) ============ -->
+    <section class="fullbleed" id="m21">
+      <img class="fullbleed__img" id="parallaxImg" loading="lazy" src="assets/img/m6.jpg" alt="מרחב למידה M21" />
+      <div class="fullbleed__shade"></div>
+      <div class="fullbleed__copy">
+        <h2 class="reveal">מרחב למידה M21</h2>
+        <p class="reveal">מרחבי למידה מותאמים למאה ה־21.</p>
+        <div class="hero__ctas reveal">
+          <a href="#contact" class="btn btn--light">לתיאום פגישה</a>
+          <a href="#projects" class="btn btn--glass">לגלריה</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container container--narrow center">
+        <p class="eyebrow reveal">צור קשר</p>
+        <h2 class="h2 h2--xl reveal">התקשרו אלי,<br /><span class="grad">ותמיד תקבלו מענה</span><br />מחוייך, מקצועי וקולע.</h2>
+        <div class="contact__cards">
+          <a class="ccard reveal" href="tel:0546549079">
+            <span class="ccard__label">נייד</span>
+            <span class="ccard__value" dir="ltr">054-6549079</span>
+          </a>
+          <a class="ccard reveal" href="mailto:liat.omanuti@gmail.com">
+            <span class="ccard__label">מייל</span>
+            <span class="ccard__value" dir="ltr">liat.omanuti@gmail.com</span>
+          </a>
+          <a class="ccard reveal" href="tel:037300847">
+            <span class="ccard__label">משרד</span>
+            <span class="ccard__value" dir="ltr">03-7300847</span>
+          </a>
+        </div>
+        <p class="address reveal">שד׳ ששת הימים 30, תל אביב · מיקוד 6753517</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <svg class="mini-logo mini-logo--footer" viewBox="40 40 930 220" aria-hidden="true"><use href="#logo-letters" /></svg>
+      <p>© <span id="year"></span> ליאת פלד · אמנותי. כל הזכויות שמורות.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lbClose" type="button" aria-label="סגירה">✕</button>
+    <img id="lbImg" alt="" />
+  </div>
+
+  <script src="script.js"></script>
+  <script src="scenes.js"></script>
+</body>
+</html>
