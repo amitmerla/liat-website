@@ -384,8 +384,13 @@ button { font: inherit; color: inherit; }
 [data-theme='dark'] .kid-hair { fill: #5a4031; }
 .kid-eye, .kid-mouth { fill: #2a1d16; }
 .kid-smile { fill: none; stroke: #2a1d16; stroke-width: 1.2; stroke-linecap: round; }
-.kid-leg { fill: none; stroke: #3e6fb0; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.kid-arm { fill: none; stroke: #f6c7a1; stroke-width: 3.2; stroke-linecap: round; }
+.kid-leg { fill: none; stroke: #2b3a55; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.kid-arm { fill: none; stroke: #f6c7a1; stroke-width: 2.8; stroke-linecap: round; }
+.kid-neck { fill: none; stroke-width: 3; stroke-linecap: round; }
+.kid-shoe { fill: none; stroke: #2a2a2e; stroke-width: 3.4; stroke-linecap: round; }
+[data-theme='dark'] .kid-shoe { stroke: #d8d8de; }
+.kid-brow { fill: none; stroke-width: 0.9; stroke-linecap: round; }
+.kid-glasses { fill: none; stroke: #2a2a2e; stroke-width: 0.8; }
 .pose { display: none; }
 .pose.on { display: inline; }
 

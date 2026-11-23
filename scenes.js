@@ -21,12 +21,14 @@
   }
 
   /* ---------------- Kid factory ---------------- */
-  // Local coords: kid faces LEFT, origin = feet (stand) or seat (sitting)
+  // Local coords: kid faces LEFT, origin = feet (stand) or seat (sitting).
+  // Mid-grade proportions: smaller head, neck, longer torso & legs.
   const POSES = {
-    stand: { legs: 'M -4 0 L -1 -15 M 4 0 L 1 -15', body: [-6.5, -31, 13, 18], sh: [0, -27], head: [0, -40] },
-    floor: { legs: 'M 3 -2 L -9 -15 L -17 -1', body: [-6, -26, 12, 22], sh: [0, -22], head: [-1, -35] },
-    chair: { legs: 'M 3 -2 L -12 -2 L -13 12', body: [-6, -24, 12, 21], sh: [0, -20], head: [-1, -33] },
+    stand: { legs: 'M -3.2 0 L -1.4 -21 M 3.2 0 L 1.4 -21', shoes: 'M -3.2 0 H -7 M 3.2 0 H -0.6', body: [-5.5, -40, 11, 21], sh: [0, -37], head: [0, -49] },
+    floor: { legs: 'M 3 -2 L -10 -17 L -19 -1', shoes: 'M -19 -1 H -23', body: [-5.5, -27, 11, 25], sh: [0, -24], head: [-1, -36] },
+    chair: { legs: 'M 3 -2 L -13 -2 L -14 15', shoes: 'M -14 15 H -18', body: [-5.5, -26, 11, 24], sh: [0, -23], head: [-1, -35] },
   };
+  const R = 6.3; // head radius
   const kids = [];
 
   function makeKid(parent, o) {
@@ -36,29 +38,42 @@
     const bob = el('g', {}, g);
     const legs = el('path', { d: P.legs, class: 'kid-leg' }, bob);
     if (o.pants) legs.style.stroke = o.pants;
+    el('path', { d: P.shoes, class: 'kid-shoe' }, bob);
     const armB = el('path', { class: 'kid-arm' }, bob);
     const [bx, by, bw, bh] = P.body;
-    el('rect', { x: bx, y: by, width: bw, height: bh, rx: 5, class: 'kid-shirt', style: `fill:${o.shirt}` }, bob);
+    const [hx, hy] = P.head;
+    el('path', { d: `M ${hx + 0.5} ${hy + 4} L ${P.sh[0] + 0.5} ${P.sh[1] - 2}`, class: 'kid-neck', style: `stroke:${o.skin}` }, bob);
+    el('rect', { x: bx, y: by, width: bw, height: bh, rx: 4, class: 'kid-shirt', style: `fill:${o.shirt}` }, bob);
     const props = el('g', {}, bob); // things held in hands
     const armF = el('path', { class: 'kid-arm' }, bob);
     const head = el('g', {}, bob);
-    const [hx, hy] = P.head;
     const hairEls = [];
-    if (o.hair === 'pony') hairEls.push(el('ellipse', { cx: hx + 9.5, cy: hy - 1, rx: 3.6, ry: 6.5, transform: `rotate(-25 ${hx + 9.5} ${hy - 1})` }, head));
-    if (o.hair === 'bun') hairEls.push(el('circle', { cx: hx + 3, cy: hy - 11, r: 4.5 }, head));
-    el('circle', { cx: hx, cy: hy, r: 8.5, class: 'kid-head', style: `fill:${o.skin}` }, head);
+    // hair that sits behind the head
+    if (o.hair === 'pony') hairEls.push(el('path', { d: `M ${hx + 4.5} ${hy - 4.5} Q ${hx + 12} ${hy - 2} ${hx + 10} ${hy + 9} Q ${hx + 8} ${hy + 3} ${hx + 4} ${hy} Z` }, head));
+    if (o.hair === 'long') hairEls.push(el('path', { d: `M ${hx - 3} ${hy - 6} Q ${hx + 8} ${hy - 7} ${hx + 7.5} ${hy + 4} Q ${hx + 8.5} ${hy + 11} ${hx + 6} ${hy + 14} L ${hx + 1} ${hy + 13} Q ${hx + 3} ${hy + 5} ${hx + 1} ${hy} Z` }, head));
+    if (o.hair === 'bun') hairEls.push(el('circle', { cx: hx + 3.5, cy: hy - 8, r: 3.6 }, head));
+    el('circle', { cx: hx, cy: hy, r: R, class: 'kid-head', style: `fill:${o.skin}` }, head);
     if (o.hair === 'curly') {
-      [[-7, -5], [-3.5, -8.5], [1, -9.5], [5.5, -7.5], [8, -3], [7.5, 1.5]].forEach(([a, b]) =>
-        hairEls.push(el('circle', { cx: hx + a, cy: hy + b, r: 4 }, head))
+      [[-5.2, -4], [-2.6, -6.6], [0.8, -7.2], [4.2, -5.8], [6, -2.4], [5.8, 1.2]].forEach(([a, b]) =>
+        hairEls.push(el('circle', { cx: hx + a, cy: hy + b, r: 3 }, head))
       );
     } else {
+      // cap of hair (with a side part); girls get a fuller fringe
+      const girl = o.hair === 'pony' || o.hair === 'long' || o.hair === 'bun';
       hairEls.push(el('path', {
-        d: `M ${hx - 8.6} ${hy - 1} Q ${hx - 8} ${hy - 11} ${hx} ${hy - 10.5} Q ${hx + 9} ${hy - 10} ${hx + 8.6} ${hy - 1} Q ${hx + 4} ${hy - 6} ${hx - 2} ${hy - 4} Q ${hx - 6} ${hy - 3} ${hx - 8.6} ${hy - 1} Z`,
+        d: girl
+          ? `M ${hx - 6.6} ${hy + 0.5} Q ${hx - 6.8} ${hy - 8.5} ${hx} ${hy - 7.8} Q ${hx + 7.2} ${hy - 7.6} ${hx + 6.7} ${hy + 2} Q ${hx + 4} ${hy - 3} ${hx - 1} ${hy - 3.6} Q ${hx - 4.5} ${hy - 3.2} ${hx - 6.6} ${hy + 0.5} Z`
+          : `M ${hx - 6.4} ${hy - 1} Q ${hx - 6} ${hy - 8.2} ${hx} ${hy - 7.8} Q ${hx + 7} ${hy - 7.6} ${hx + 6.6} ${hy + 0.5} Q ${hx + 3.5} ${hy - 4} ${hx - 1.5} ${hy - 3.6} Q ${hx - 4.5} ${hy - 3} ${hx - 6.4} ${hy - 1} Z`,
       }, head));
     }
-    hairEls.forEach((h) => { h.setAttribute('class', 'kid-hair'); h.style.fill = o.hairColor; });
-    el('circle', { cx: hx - 3.4, cy: hy, r: 1.1, class: 'kid-eye' }, head);
-    el('path', { d: `M ${hx - 6} ${hy + 4} Q ${hx - 4} ${hy + 6} ${hx - 2} ${hy + 4.5}`, class: 'kid-smile' }, head);
+    hairEls.forEach((hEl) => { hEl.setAttribute('class', 'kid-hair'); hEl.style.fill = o.hairColor; });
+    el('path', { d: `M ${hx - 4.6} ${hy - 2.6} L ${hx - 1.8} ${hy - 3}`, class: 'kid-brow', style: `stroke:${o.hairColor}` }, head);
+    el('circle', { cx: hx - 3, cy: hy - 0.6, r: 0.85, class: 'kid-eye' }, head);
+    el('path', { d: `M ${hx - 4.8} ${hy + 3} Q ${hx - 3.4} ${hy + 4.2} ${hx - 2} ${hy + 3.2}`, class: 'kid-smile' }, head);
+    if (o.glasses) {
+      el('circle', { cx: hx - 3, cy: hy - 0.6, r: 2.1, class: 'kid-glasses' }, head);
+      el('path', { d: `M ${hx - 0.9} ${hy - 0.8} L ${hx + 4} ${hy - 1.6}`, class: 'kid-glasses' }, head);
+    }
     armF.style.stroke = o.skin;
     armB.style.stroke = o.skin;
 
@@ -72,14 +87,14 @@
       pose(dx = 0, dy = 0, rot = 0) {
         bob.setAttribute('transform', `translate(${dx} ${dy}) rotate(${rot})`);
       },
-      tilt(a) { head.setAttribute('transform', `rotate(${a} ${hx} ${hy + 8})`); },
+      tilt(a) { head.setAttribute('transform', `rotate(${a} ${hx} ${hy + 6})`); },
       place(x, y, rot = 0, flip = o.flip) {
         g.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${flip ? -s : s} ${s})`);
       },
     };
     k.place(o.x, o.y);
-    k.arm('f', -4, 12);
-    k.arm('b', 4, 12);
+    k.arm('f', -4, 14);
+    k.arm('b', 4, 14);
     // click a kid → happy hop (and don't trigger the slide replay)
     g.addEventListener('click', (e) => { e.stopPropagation(); k.hopAt = now; });
     kids.push(k);
@@ -137,10 +152,10 @@
     return { g, paths };
   });
 
-  const drawer = makeKid(gb, { x: 294, y: 236, flip: true, pose: 'stand', shirt: '#8e3e8f', hair: 'pony', hairColor: '#8a4b22', skin: '#f1d2b6', pants: '#2f4f86' });
+  const drawer = makeKid(gb, { x: 294, y: 236, flip: true, pose: 'stand', shirt: '#8a3a52', hair: 'long', hairColor: '#2b1d16', skin: '#e8b98f', pants: '#3a3a40' });
   const marker = el('rect', { x: -2, y: -1.5, width: 6, height: 3, rx: 1.2, fill: '#f39a3b' }, drawer.props);
 
-  const thinker = makeKid(gb, { x: 409, y: 236, pose: 'stand', shirt: '#6fb1e6', hair: 'curly', hairColor: '#1d1d1f', skin: '#a86b45', pants: '#38425a' });
+  const thinker = makeKid(gb, { x: 409, y: 236, pose: 'stand', shirt: '#2f3e66', hair: 'curly', hairColor: '#1d1d1f', skin: '#a86b45', pants: '#a08f6b', glasses: true });
   const pointer = el('path', { class: 'pointer' }, thinker.props);
 
   const bulb = el('g', { class: 'idea-bulb', opacity: 0 }, gb);
@@ -170,11 +185,11 @@
   el('path', { d: 'M 773 191 Q 777 193 773 195', fill: 'none', stroke: '#f39a3b', 'stroke-width': 1.4 }, gs);
   // chair
   el('path', { d: 'M 693 207 H 711 M 694 207 V 185 M 696 207 V 227 M 709 207 V 227', class: 'metal' }, gs);
-  const coder = makeKid(gs, { x: 703, y: 205, flip: true, pose: 'chair', shirt: '#9fcb50', hair: 'short', hairColor: '#3b2a20', skin: '#d9a074', pants: '#3e6fb0' });
+  const coder = makeKid(gs, { x: 703, y: 205, flip: true, pose: 'chair', shirt: '#6f8f6a', hair: 'long', hairColor: '#6b3e26', skin: '#d9a074', pants: '#2b3a55' });
 
   // kid on the roof of the מ writing in a notebook + paper planes
   const gt = el('g', { class: 'scene' }, host);
-  const writer = makeKid(gt, { x: 752, y: 55.5, pose: 'chair', shirt: '#ff7aa8', hair: 'bun', hairColor: '#e0b04a', skin: '#f6c7a1', pants: '#5b4b8a' });
+  const writer = makeKid(gt, { x: 752, y: 55.5, pose: 'chair', shirt: '#c99a2e', hair: 'bun', hairColor: '#b8863b', skin: '#f6c7a1', pants: '#5b6b7f' });
   el('rect', { x: -19, y: -9, width: 12, height: 3.5, rx: 0.8, fill: '#fff', stroke: '#c9ccd3', 'stroke-width': 0.8 }, writer.props);
   const pencil = el('path', { stroke: '#f7c548', 'stroke-width': 1.8, 'stroke-linecap': 'round' }, writer.props);
   const plane = el('path', { d: 'M -9 0 L 7 -5 L 3 0 L 7 4.5 Z M 3 0 L -9 0', class: 'plane', opacity: 0 }, gt);
@@ -184,7 +199,7 @@
      ========================================================= */
   const gr = el('g', { class: 'scene' }, host);
   el('path', { d: 'M 573 228 Q 566 207 584 203 Q 604 198 613 211 L 613.5 228 Z', fill: '#8e3e8f', opacity: 0.85 }, gr);
-  const reader = makeKid(gr, { x: 601, y: 217, pose: 'floor', shirt: '#f7c548', hair: 'short', hairColor: '#1d1d1f', skin: '#f6c7a1', pants: '#e0663b' });
+  const reader = makeKid(gr, { x: 601, y: 217, pose: 'floor', shirt: '#b5553c', hair: 'short', hairColor: '#3b2a20', skin: '#f1d2b6', pants: '#2b3a55' });
   // open book held in front (local coords of the reader)
   el('path', { d: 'M -16 -13 L -25 -27 L -9 -29 Z', fill: '#f39a3b' }, reader.props);
   el('path', { d: 'M -16 -14.5 L -23.5 -26.5 Q -19 -27 -16.5 -25 Z', class: 'page' }, reader.props);
@@ -215,9 +230,9 @@
       dg.paths.forEach((p, j) => p.setAttribute('stroke-dashoffset', 1 - clamp(drawP * n - j)));
     });
     const w = drawing ? Math.sin(t * 22) : 0;
-    drawer.arm('f', -13 + w * 2.2, -25 + Math.cos(t * 17) * (drawing ? 3 : 0));
-    drawer.arm('b', 4, 12);
-    marker.setAttribute('transform', `translate(${-13 + w * 2.2} ${-52 + Math.cos(t * 17) * (drawing ? 3 : 0)}) rotate(-60)`);
+    drawer.arm('f', -11 + w * 2.2, -19 + Math.cos(t * 17) * (drawing ? 3 : 0));
+    drawer.arm('b', 4, 14);
+    marker.setAttribute('transform', `translate(${-11 + w * 2.2} ${-56 + Math.cos(t * 17) * (drawing ? 3 : 0)}) rotate(-60)`);
     drawer.tilt(drawing ? -6 : 4 * Math.sin(t * 2));
 
     // thinker: hand on chin while drawing, "aha!" jump when idea is done
@@ -225,18 +240,18 @@
     const ahaT = clamp((ct - 2.3) / 1.6);
     if (aha) {
       thinker.arm('f', -9, -15);
-      pointer.setAttribute('d', 'M -9 -42 L -21 -66');
+      pointer.setAttribute('d', 'M -9 -52 L -20 -74');
       thinker.arm('b', 6, -16 + Math.sin(t * 16) * 3); // waving
     } else {
       thinker.arm('f', -5, -8 + Math.sin(t * 3) * 0.8); // hand on chin, thinking
-      thinker.arm('b', -3, 6);
-      pointer.setAttribute('d', 'M -3 -21 L -9 0');
+      thinker.arm('b', -3, 8);
+      pointer.setAttribute('d', 'M -3 -29 L -9 -4');
     }
     thinker.tilt(aha ? 0 : -8 + Math.sin(t * 1.5) * 3);
     const jump = aha ? Math.abs(Math.sin(ahaT * Math.PI * 2)) * 6 : 0;
     const s = aha ? Math.min(1, ahaT * 5) * (1 + Math.sin(t * 10) * 0.08) : 0;
     bulb.setAttribute('opacity', aha ? Math.min(1, ahaT * 6) : 0);
-    bulb.setAttribute('transform', `translate(409 ${166 - jump}) scale(${s || 0.01})`);
+    bulb.setAttribute('transform', `translate(409 ${158 - jump}) scale(${s || 0.01})`);
 
     // --- coder: typing, stretching every few seconds
     const stretch = (t % 7) > 5.8;
@@ -245,8 +260,8 @@
       coder.arm('b', 4, -21);
       coder.tilt(10);
     } else {
-      coder.arm('f', -18, 6 + Math.sin(t * 26) * 1.6);
-      coder.arm('b', -15, 7 + Math.cos(t * 24) * 1.6);
+      coder.arm('f', -18, 9 + Math.sin(t * 26) * 1.4);
+      coder.arm('b', -15, 10 + Math.cos(t * 24) * 1.4);
       coder.tilt(-4 + Math.sin(t * 1.3) * 2);
     }
     screen.setAttribute('stroke', `hsl(${200 + Math.sin(t * 0.9) * 40} 80% 72%)`);
@@ -260,8 +275,8 @@
       pencil.setAttribute('d', 'M 0 0 L 0 0');
     } else {
       const wx = -13 + Math.sin(t * 9) * 2.5;
-      writer.arm('f', wx, 10);
-      pencil.setAttribute('d', `M ${wx} -10 L ${wx - 3} -16`);
+      writer.arm('f', wx, 11);
+      pencil.setAttribute('d', `M ${wx} -12 L ${wx - 3} -18`);
     }
     writer.arm('b', -8, 11);
     writer.tilt(throwing ? -12 : 10);
@@ -285,8 +300,8 @@
     const k = pf < 1 ? Math.cos(pf * Math.PI) : 1;
     flipPage.setAttribute('transform', `translate(-16 0) scale(${k.toFixed(3)} 1) translate(16 0)`);
     flipPage.setAttribute('opacity', pf < 1 ? 1 : 0);
-    reader.arm('f', -18, -4);
-    reader.arm('b', -11, -5);
+    reader.arm('f', -18, -3);
+    reader.arm('b', -11, -4);
     reader.tilt(-3 + Math.sin(t * 1.1) * 2);
     floaters.forEach((ft, i) => {
       const tt = t + i * 0.8;

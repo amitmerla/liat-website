@@ -233,8 +233,8 @@
   const ink = $('.hero-logo__ink');
   const SVGNS = 'http://www.w3.org/2000/svg';
 
-  const ARM_L = 'M -4 -27 L -11 -18';
-  const ARM_R = 'M 4 -27 L 11 -36';
+  const ARM_L = 'M -2.5 -37 L -7 -23';
+  const ARM_R = 'M 2.5 -37 L 8 -24';
 
   // Sample the ת path (in real units) so the glowing trail can follow the kid
   const tavGeom = document.createElementNS(SVGNS, 'path');
@@ -258,7 +258,7 @@
   };
   const rideLen = ride.getTotalLength();
 
-  const K = 1.25; // kid size
+  const K = 1.1; // kid size
   function setKid(x, y, a = 0, sx = 1, sy = 1, pivotY = 0) {
     sx *= K;
     sy *= K;
@@ -349,8 +349,8 @@
     if (!(await tween(id, 1600, (e, t) => {
       const bob = Math.sin(t * Math.PI * 12);
       setKid(454, lerp(236, 62, e) - Math.abs(bob) * 2.5);
-      armL.setAttribute('d', bob > 0 ? 'M -4 -27 L -8 -42' : 'M -4 -27 L -10 -32');
-      armR.setAttribute('d', bob > 0 ? 'M 4 -27 L 10 -32' : 'M 4 -27 L 8 -42');
+      armL.setAttribute('d', bob > 0 ? 'M -2.5 -37 L -6 -52' : 'M -2.5 -37 L -8 -42');
+      armR.setAttribute('d', bob > 0 ? 'M 2.5 -37 L 8 -42' : 'M 2.5 -37 L 6 -52');
     }, ease.inOut))) return;
     armL.setAttribute('d', ARM_L);
     armR.setAttribute('d', ARM_R);
@@ -366,7 +366,7 @@
 
     // 4 — little wave before going down
     if (!(await tween(id, 600, (e, t) => {
-      armR.setAttribute('d', `M 4 -27 L ${11 + Math.sin(t * Math.PI * 6) * 5} -38`);
+      armR.setAttribute('d', `M 2.5 -37 L ${9 + Math.sin(t * Math.PI * 6) * 4} -51`);
     }))) return;
     armR.setAttribute('d', ARM_R);
 
@@ -393,15 +393,15 @@
     const flight = tween(id, 720, (e, t) => {
       const x = lerp(sx, lx, t);
       const y = lerp(sy, ly, t) - Math.sin(t * Math.PI) * 46;
-      setKid(x, y, -360 * ease.inOut(t), 1, 1, -18);
+      setKid(x, y, -360 * ease.inOut(t), 1, 1, -24);
       setTrail(lerp(Math.max(startF, endF - 0.32), endF, t), endF, 1 - t);
     });
     if (!(await flight)) return;
 
     // 7 — land, squash, confetti, celebrate
     setPose('stand');
-    armL.setAttribute('d', 'M -4 -27 L -11 -40');
-    armR.setAttribute('d', 'M 4 -27 L 11 -40');
+    armL.setAttribute('d', 'M -2.5 -37 L -9 -51');
+    armR.setAttribute('d', 'M 2.5 -37 L 9 -51');
     ink.classList.remove('boing');
     void ink.getBoundingClientRect();
     ink.classList.add('boing');
@@ -413,7 +413,7 @@
     if (!(await tween(id, 1300, (e, t) => {
       const j = Math.abs(Math.sin(t * Math.PI * 3)) * 9;
       setKid(lx, ly - j);
-      armR.setAttribute('d', `M 4 -27 L ${11 + Math.sin(t * Math.PI * 8) * 5} -40`);
+      armR.setAttribute('d', `M 2.5 -37 L ${9 + Math.sin(t * Math.PI * 8) * 4} -51`);
     }))) return;
 
     // 8 — bow out, then go again after a pause
