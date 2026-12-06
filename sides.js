@@ -193,7 +193,8 @@
   addEventListener('scroll', () => {
     const p = Math.min(1, scrollY / (innerHeight * 0.8));
     scrollers.forEach((s, i) => {
-      s.style.transform = `translate3d(${(i ? 1 : -1) * p * 40}px, ${p * -70}px, 0)`;
+      const side = innerWidth >= 1200 ? (i ? 1 : -1) * p * 40 : 0; // stacked layout: stay centered
+      s.style.transform = `translate3d(${side}px, ${p * -70}px, 0)`;
       s.style.opacity = String(1 - p * 1.1);
     });
   }, { passive: true });
