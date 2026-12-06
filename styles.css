@@ -359,42 +359,42 @@ button { font: inherit; color: inherit; }
   50% { stroke-dashoffset: -0.7; }
   100% { stroke-dashoffset: 0.16; }
 }
-.acc--trail {
-  stroke: var(--blue);
-  stroke-dasharray: 0 1;
-  stroke-dashoffset: 0;
-  opacity: 1;
-  animation: none;
-  filter: drop-shadow(0 0 4px var(--blue));
+/* ---------- Architectural layer ---------- */
+.blueprint { color: var(--ink-3); pointer-events: none; }
+.bp-grid { opacity: 0; animation: bpIn 1.4s var(--ease) 0.1s forwards; }
+@keyframes bpIn { to { opacity: 0.22; } }
+[data-theme='dark'] .bp-grid { animation-name: bpInDark; }
+@keyframes bpInDark { to { opacity: 0.16; } }
+.bp-center {
+  fill: none; stroke: currentColor; stroke-width: 0.8;
+  stroke-dasharray: 0.012 0.006 0.002 0.006; opacity: 0;
+  animation: bpIn 1.2s var(--ease) 0.9s forwards;
 }
-
-.ladder {
-  color: var(--ink-3);
-  opacity: 0;
-  transition: opacity 0.6s var(--ease);
+.dim {
+  stroke: currentColor; stroke-width: 0.9; stroke-linecap: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0.75;
+  animation: draw 1.4s var(--ease-io) forwards;
 }
-.ladder.show { opacity: 0.9; }
+.dim:nth-child(1) { animation-delay: 1.5s; }
+.dim:nth-child(2) { animation-delay: 1.7s; }
+.dim:nth-child(3) { animation-delay: 1.9s; }
+.dim:nth-child(4) { animation-delay: 1.2s; }
+.bp-labels text {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 9px; letter-spacing: 0.08em; fill: currentColor; opacity: 0;
+  animation: bpLabel 0.9s var(--ease) 2.4s forwards;
+}
+@keyframes bpLabel { to { opacity: 0.8; } }
 
-/* The kid */
-.kid { opacity: 0; transition: opacity 0.35s; }
-.kid.show { opacity: 1; }
-.kid-shirt { fill: var(--orange); }
-.kid-head { fill: #f6c7a1; }
-.kid-hair { fill: #3b2a20; }
-[data-theme='dark'] .kid-hair { fill: #5a4031; }
-.kid-eye, .kid-mouth { fill: #2a1d16; }
-.kid-smile { fill: none; stroke: #2a1d16; stroke-width: 1.2; stroke-linecap: round; }
-.kid-leg { fill: none; stroke: #2b3a55; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
-.kid-arm { fill: none; stroke: #f6c7a1; stroke-width: 2.8; stroke-linecap: round; }
-.kid-neck { fill: none; stroke-width: 3; stroke-linecap: round; }
-.kid-shoe { fill: none; stroke: #2a2a2e; stroke-width: 3.4; stroke-linecap: round; }
-[data-theme='dark'] .kid-shoe { stroke: #d8d8de; }
-.kid-brow { fill: none; stroke-width: 0.9; stroke-linecap: round; }
-.kid-glasses { fill: none; stroke: #2a2a2e; stroke-width: 0.8; }
-.pose { display: none; }
-.pose.on { display: inline; }
-
-.spark { pointer-events: none; }
+/* Light band running down the ת */
+.streak { pointer-events: none; }
+.streak__core, .streak__glow { fill: none; stroke-linecap: round; opacity: 0; }
+.streak__core { stroke: var(--orange); stroke-width: 4.5; }
+.streak__glow { stroke: var(--orange); stroke-width: 12; }
+[data-theme='dark'] .streak__core { stroke: #ffe2b8; }
+[data-theme='dark'] .streak__glow { stroke: var(--orange); }
+.streak__head { fill: #fff; opacity: 0; filter: drop-shadow(0 0 6px var(--orange)); }
+.streak__flare { fill: none; stroke: var(--orange); stroke-width: 1.5; opacity: 0; }
 
 /* ---------- First screen: AI laptop (left) + floating photo cards (right) ---------- */
 :root {
@@ -673,41 +673,6 @@ button { font: inherit; color: inherit; }
 }
 @keyframes sideUp { from { opacity: 0; transform: translateY(30px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 
-/* ---------- Learning scenes inside the letters ---------- */
-:root {
-  --board-bg: #fbfbfd;
-  --board-frame: #b4b8c2;
-  --wood: #c79a6b;
-  --wood-dark: #a77a4e;
-  --metal: #9aa0a8;
-}
-[data-theme='dark'] {
-  --board-bg: #1e3a2d;      /* whiteboard becomes a chalkboard */
-  --board-frame: #8a6a4a;
-  --wood: #9b7350;
-  --wood-dark: #7a5a3d;
-  --metal: #6e737b;
-}
-.scene { opacity: 0; transition: opacity 0.9s var(--ease); }
-.scene.show { opacity: 1; }
-.skid { cursor: pointer; }
-.board { fill: var(--board-bg); stroke: var(--board-frame); stroke-width: 2.5; transition: fill 0.5s; }
-.board-leg, .board-tray { fill: none; stroke: var(--board-frame); stroke-width: 2.5; stroke-linecap: round; }
-.doodle { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-[data-theme='dark'] .doodle { filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.35)); }
-.pointer { fill: none; stroke: var(--wood-dark); stroke-width: 1.8; stroke-linecap: round; }
-.wood { fill: none; stroke: var(--wood); stroke-width: 3.5; stroke-linecap: round; }
-.wood-thin { fill: none; stroke: var(--wood-dark); stroke-width: 2.2; stroke-linecap: round; }
-.metal { fill: none; stroke: var(--metal); stroke-width: 2.6; stroke-linecap: round; }
-.screen { fill: none; stroke: #8cc6f2; stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 3px #8cc6f2); }
-.lamp-cord { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
-.lamp-glow { fill: #ffd66b; }
-.page { fill: #fff; stroke: #c9ccd3; stroke-width: 0.8; }
-.float-letter { font-family: var(--font); font-weight: 800; font-size: 11px; text-anchor: middle; }
-.idea-bulb circle { fill: #ffd66b; filter: drop-shadow(0 0 5px #ffd66b); }
-.idea-bulb path { fill: none; stroke: #f39a3b; stroke-width: 1.6; stroke-linecap: round; }
-.plane { fill: #fff; stroke: var(--ink-3); stroke-width: 0.9; stroke-linejoin: round; }
-
 .hero__tagline {
   margin: 6px 0 0;
   display: flex;
@@ -757,24 +722,6 @@ button { font: inherit; color: inherit; }
 .hero__ctas.reveal-hero { animation-delay: 1.95s; }
 @keyframes heroIn { to { opacity: 1; transform: none; filter: blur(0); } }
 
-.replay {
-  position: absolute;
-  top: 86px;
-  inset-inline-start: 24px;
-  border: 0;
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-size: 13px;
-  background: var(--bg-2);
-  color: var(--ink-2);
-  box-shadow: inset 0 0 0 1px var(--line);
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 0.4s, transform 0.4s var(--ease), color 0.2s;
-}
-.replay.show { opacity: 1; transform: none; }
-.replay:hover { color: var(--ink); }
 
 .scroll-cue {
   position: absolute;
@@ -1127,19 +1074,7 @@ button { font: inherit; color: inherit; }
 }
 .reveal.in { opacity: 1; transform: none; }
 
-/* Logo bounce when the kid lands */
 .hero-logo { transition: transform 0.6s var(--ease); }
-.hero-logo__ink.boing {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: boing 0.6s var(--ease);
-}
-@keyframes boing {
-  0% { transform: scale(1, 1); }
-  30% { transform: scale(1.015, 0.97); }
-  60% { transform: scale(0.995, 1.012); }
-  100% { transform: scale(1, 1); }
-}
 
 /* Theme switch circle reveal (View Transitions API) */
 .vt *, .vt *::before, .vt *::after, .vt body { transition: none !important; }
@@ -1175,7 +1110,6 @@ button { font: inherit; color: inherit; }
   .section-head { flex-direction: column; align-items: flex-start; }
   .carousel-ctrls { display: none; }
   .steps__line { display: none; }
-  .replay { top: 74px; }
 }
 @media (max-width: 520px) {
   .hero { padding-top: 96px; }

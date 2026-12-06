@@ -217,225 +217,82 @@
   $('#year').textContent = new Date().getFullYear();
 
   /* =========================================================
-     THE KID ON THE SLIDE (ת)
+     LIGHT STREAK — a band of light runs up the ת, across the top
+     and "slides" down its curved leg, then flares at the foot.
      ========================================================= */
   const svg = $('#heroLogo');
-  const kid = $('#kid');
-  const poseStand = $('#poseStand');
-  const poseSlide = $('#poseSlide');
-  const armL = $('#armL');
-  const armR = $('#armR');
-  const ride = $('#ride');
-  const trail = $('#trail');
-  const ladder = $('#ladder');
-  const sparkG = $('#sparkles');
-  const replayBtn = $('#replay');
-  const ink = $('.hero-logo__ink');
+  const core = $('#streakCore');
+  const glow = $('#streakGlow');
+  const head = $('#streakHead');
+  const flare = $('#streakFlare');
   const SVGNS = 'http://www.w3.org/2000/svg';
 
-  const ARM_L = 'M -2.5 -37 L -7 -23';
-  const ARM_R = 'M 2.5 -37 L 8 -24';
+  // geometry copy without pathLength, to place the glowing head
+  const geom = document.createElementNS(SVGNS, 'path');
+  geom.setAttribute('d', core.getAttribute('d'));
+  geom.setAttribute('fill', 'none');
+  geom.setAttribute('stroke', 'none');
+  svg.appendChild(geom);
+  const len = geom.getTotalLength();
 
-  // Sample the ת path (in real units) so the glowing trail can follow the kid
-  const tavGeom = document.createElementNS(SVGNS, 'path');
-  tavGeom.setAttribute('d', $('#tav').getAttribute('d'));
-  tavGeom.setAttribute('fill', 'none');
-  tavGeom.setAttribute('stroke', 'none');
-  svg.appendChild(tavGeom);
-  const tavLen = tavGeom.getTotalLength();
-  const tavSamples = Array.from({ length: 301 }, (_, i) => {
-    const pt = tavGeom.getPointAtLength((i / 300) * tavLen);
-    return { x: pt.x, y: pt.y, f: i / 300 };
-  });
-  const nearestTav = (x, y) => {
-    let best = tavSamples[0];
-    let bd = Infinity;
-    for (const s of tavSamples) {
-      const d = (s.x - x) ** 2 + (s.y - y) ** 2;
-      if (d < bd) { bd = d; best = s; }
-    }
-    return best.f;
-  };
-  const rideLen = ride.getTotalLength();
-
-  const K = 1.1; // kid size
-  function setKid(x, y, a = 0, sx = 1, sy = 1, pivotY = 0) {
-    sx *= K;
-    sy *= K;
-    pivotY *= K;
-    kid.setAttribute(
-      'transform',
-      `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)} 0 ${pivotY}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`
-    );
+  const TAIL = 0.24;
+  function setStreak(f, opacity) {
+    const from = Math.max(0, f - TAIL);
+    const dash = `${Math.max(0.0001, f - from)} 2`;
+    [core, glow].forEach((p) => {
+      p.style.strokeDasharray = dash;
+      p.style.strokeDashoffset = String(-from);
+      p.style.opacity = String(opacity);
+    });
+    const pt = geom.getPointAtLength(f * len);
+    head.setAttribute('cx', pt.x.toFixed(2));
+    head.setAttribute('cy', pt.y.toFixed(2));
+    head.style.opacity = String(opacity);
   }
-  function setPose(p) {
-    poseStand.classList.toggle('on', p === 'stand');
-    poseSlide.classList.toggle('on', p === 'slide');
-  }
-  function setTrail(from, to, opacity = 1) {
-    const len = Math.max(0, to - from);
-    trail.style.strokeDasharray = `${len} 2`;
-    trail.style.strokeDashoffset = `${-from}`;
-    trail.style.opacity = opacity;
-  }
+  setStreak(0, 0);
 
   let runId = 0;
-  let playing = false;
-  const alive = (id) => id === runId;
-
-  function tween(id, dur, fn, e = (t) => t) {
+  function tween(id, dur, fn) {
     return new Promise((res) => {
       const t0 = performance.now();
-      const frameFn = (now) => {
-        if (!alive(id)) return res(false);
+      const step = (now) => {
+        if (id !== runId) return res(false);
         const t = Math.min(1, (now - t0) / dur);
-        fn(e(t), t);
-        if (t < 1) requestAnimationFrame(frameFn);
-        else res(true);
+        fn(t);
+        if (t < 1) requestAnimationFrame(step); else res(true);
       };
-      requestAnimationFrame(frameFn);
+      requestAnimationFrame(step);
     });
   }
-  const wait = (id, ms) => tween(id, ms, () => {});
 
-  const COLORS = ['#8e3e8f', '#f39a3b', '#6fb1e6', '#9fcb50', '#f7c548', '#ff7aa8'];
-  function burst(id, x, y, n = 18) {
-    const parts = Array.from({ length: n }, (_, i) => {
-      const star = i % 3 === 0;
-      const el = document.createElementNS(SVGNS, star ? 'path' : 'circle');
-      if (star) el.setAttribute('d', 'M0 -5 L1.4 -1.4 L5 0 L1.4 1.4 L0 5 L-1.4 1.4 L-5 0 L-1.4 -1.4Z');
-      else el.setAttribute('r', String(2 + Math.random() * 2.5));
-      el.setAttribute('fill', COLORS[i % COLORS.length]);
-      el.setAttribute('class', 'spark');
-      sparkG.appendChild(el);
-      const ang = -Math.PI * (0.08 + Math.random() * 0.84);
-      const sp = 70 + Math.random() * 120;
-      return { el, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, rot: Math.random() * 360 };
-    });
-    return tween(id, 1100, (e, t) => {
-      parts.forEach((p) => {
-        const px = x + p.vx * t;
-        const py = y + p.vy * t + 160 * t * t;
-        p.el.setAttribute('transform', `translate(${px} ${py}) rotate(${p.rot + t * 400}) scale(${1 - t * 0.6})`);
-        p.el.setAttribute('opacity', String(1 - t));
-      });
-    }).then((ok) => { parts.forEach((p) => p.el.remove()); return ok; });
-  }
-
-  async function play() {
-    const id = ++runId;
-    playing = true;
-    sparkG.innerHTML = '';
-    replayBtn.classList.remove('show');
-    setTrail(0, 0, 0);
-    armL.setAttribute('d', ARM_L);
-    armR.setAttribute('d', ARM_R);
-
-    if (reduced) {
-      setPose('stand');
-      setKid(400, 55.5);
-      kid.classList.add('show');
-      return;
-    }
-
-    // 1 — appear at the foot of the ladder
-    setPose('stand');
-    setKid(454, 236);
-    ladder.classList.add('show');
-    kid.classList.add('show');
-    if (!(await wait(id, 400))) return;
-
-    // 2 — climb
-    if (!(await tween(id, 1600, (e, t) => {
-      const bob = Math.sin(t * Math.PI * 12);
-      setKid(454, lerp(236, 62, e) - Math.abs(bob) * 2.5);
-      armL.setAttribute('d', bob > 0 ? 'M -2.5 -37 L -6 -52' : 'M -2.5 -37 L -8 -42');
-      armR.setAttribute('d', bob > 0 ? 'M 2.5 -37 L 8 -42' : 'M 2.5 -37 L 6 -52');
-    }, ease.inOut))) return;
-    armL.setAttribute('d', ARM_L);
-    armR.setAttribute('d', ARM_R);
-
-    // 3 — hop onto the top of the ת
-    if (!(await tween(id, 460, (e) => {
-      setKid(lerp(454, 404, e), lerp(62, 55.5, e) - Math.sin(e * Math.PI) * 28);
-    }, ease.out))) return;
-    if (!(await tween(id, 200, (e) => {
-      const s = Math.sin(e * Math.PI) * 0.18;
-      setKid(404, 55.5, 0, 1 + s, 1 - s);
-    }))) return;
-
-    // 4 — little wave before going down
-    if (!(await tween(id, 600, (e, t) => {
-      armR.setAttribute('d', `M 2.5 -37 L ${9 + Math.sin(t * Math.PI * 6) * 4} -51`);
-    }))) return;
-    armR.setAttribute('d', ARM_R);
-
-    // 5 — sit & slide!
-    setPose('slide');
-    if (!(await wait(id, 160))) return;
-    const startF = nearestTav(404, 64);
-    if (!(await tween(id, 1450, (e) => {
-      const L = e * rideLen;
-      const a = ride.getPointAtLength(Math.max(0, L - 0.6));
-      const b = ride.getPointAtLength(Math.min(rideLen, L + 0.6));
-      const p = ride.getPointAtLength(L);
-      let ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 180;
-      if (ang > 180) ang -= 360;
-      // lean back into the slide instead of sticking out at a right angle
-      setKid(p.x, p.y, ang * 0.55);
-      const f = nearestTav(p.x, p.y + 8.5);
-      setTrail(Math.max(startF, f - 0.32), f, 1);
-    }, ease.slide))) return;
-
-    // 6 — launch off the end with a flip
-    const sx = 166, sy = 227.5, lx = 92, ly = 244.5;
-    const endF = 1;
-    const flight = tween(id, 720, (e, t) => {
-      const x = lerp(sx, lx, t);
-      const y = lerp(sy, ly, t) - Math.sin(t * Math.PI) * 46;
-      setKid(x, y, -360 * ease.inOut(t), 1, 1, -24);
-      setTrail(lerp(Math.max(startF, endF - 0.32), endF, t), endF, 1 - t);
-    });
-    if (!(await flight)) return;
-
-    // 7 — land, squash, confetti, celebrate
-    setPose('stand');
-    armL.setAttribute('d', 'M -2.5 -37 L -9 -51');
-    armR.setAttribute('d', 'M 2.5 -37 L 9 -51');
-    ink.classList.remove('boing');
-    void ink.getBoundingClientRect();
-    ink.classList.add('boing');
-    burst(id, lx, ly - 4);
-    if (!(await tween(id, 260, (e) => {
-      const s = Math.sin(e * Math.PI) * 0.25;
-      setKid(lx, ly, 0, 1 + s, 1 - s);
-    }))) return;
-    if (!(await tween(id, 1300, (e, t) => {
-      const j = Math.abs(Math.sin(t * Math.PI * 3)) * 9;
-      setKid(lx, ly - j);
-      armR.setAttribute('d', `M 2.5 -37 L ${9 + Math.sin(t * Math.PI * 8) * 4} -51`);
-    }))) return;
-
-    // 8 — bow out, then go again after a pause
-    kid.classList.remove('show');
-    ladder.classList.remove('show');
-    replayBtn.classList.add('show');
-    playing = false;
-    if (!(await wait(id, 5200))) return;
-    if (heroVisible) play();
-  }
-
-  // Start after the letters finish drawing; pause the loop when the hero is off-screen
   let heroVisible = true;
+  async function run() {
+    const id = ++runId;
+    // travel: slow up the leg, glide across, accelerate down the curve
+    if (!(await tween(id, 2600, (t) => setStreak(0.04 + ease.inOut(t) * 0.96, Math.min(1, t * 6))))) return;
+    // flare at the foot of the ת
+    if (!(await tween(id, 900, (t) => {
+      const e = ease.out(t);
+      flare.setAttribute('r', (2 + e * 16).toFixed(2));
+      flare.style.opacity = String(1 - t);
+      setStreak(1 + e * TAIL, 1 - t);
+    }))) return;
+    setStreak(0, 0);
+    flare.style.opacity = '0';
+    await tween(id, 4200, () => {});
+    if (id === runId && heroVisible) run();
+  }
+
   new IntersectionObserver(([en]) => {
     const was = heroVisible;
     heroVisible = en.isIntersecting;
-    if (heroVisible && !was && !playing) play();
+    if (heroVisible && !was && !reduced) run();
   }).observe(hero);
 
-  setTimeout(play, reduced ? 0 : 2300);
-  svg.addEventListener('click', () => play());
-  replayBtn.addEventListener('click', () => play());
+  if (!reduced) {
+    setTimeout(run, 2700);
+    svg.addEventListener('click', () => run());
+  }
 
   // Subtle 3D tilt of the logo following the pointer (desktop only)
   if (!reduced && matchMedia('(hover: hover)').matches) {

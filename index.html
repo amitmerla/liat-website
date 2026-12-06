@@ -101,7 +101,50 @@
                 <path d="M 140 64 H 104 Q 92 64 92 76 V 120 H 128" />
               </g>
             </mask>
+            <!-- Drafting grid -->
+            <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 H 0 V 20" fill="none" stroke="currentColor" stroke-width="0.45" />
+            </pattern>
+            <pattern id="bpGridMajor" width="100" height="100" patternUnits="userSpaceOnUse" x="30" y="0">
+              <path d="M 100 0 H 0 V 100" fill="none" stroke="currentColor" stroke-width="0.9" />
+            </pattern>
+            <radialGradient id="bpFade" cx="50%" cy="50%" r="55%">
+              <stop offset="0" stop-color="#fff" />
+              <stop offset="0.6" stop-color="#fff" stop-opacity="0.55" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </radialGradient>
+            <mask id="bpMask" maskUnits="userSpaceOnUse" x="0" y="-20" width="1010" height="340">
+              <rect x="0" y="-20" width="1010" height="340" fill="url(#bpFade)" />
+            </mask>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" />
+            </filter>
           </defs>
+
+          <!-- Architectural layer: grid, centre line, dimensions, registration marks -->
+          <g class="blueprint" aria-hidden="true">
+            <g class="bp-grid" mask="url(#bpMask)">
+              <rect x="0" y="-20" width="1010" height="340" fill="url(#bpGrid)" />
+              <rect x="0" y="-20" width="1010" height="340" fill="url(#bpGridMajor)" />
+            </g>
+            <path class="bp-center" pathLength="1" d="M 40 150 H 975" />
+            <g class="bp-dims" fill="none">
+              <!-- overall width -->
+              <path class="dim" pathLength="1" d="M 92 270 H 958 M 92 262 V 278 M 958 262 V 278" />
+              <!-- cap height -->
+              <path class="dim" pathLength="1" d="M 980 64 V 236 M 972 64 H 988 M 972 236 H 988" />
+              <!-- radius callout on the ת -->
+              <path class="dim" pathLength="1" d="M 284 72 L 252 28 H 222" />
+              <!-- registration marks -->
+              <path class="dim" pathLength="1" d="M 34 18 H 54 M 44 8 V 28 M 956 18 H 976 M 966 8 V 28 M 34 284 H 54 M 44 274 V 294" />
+            </g>
+            <g class="bp-labels">
+              <text x="525" y="266" text-anchor="middle">866</text>
+              <text x="0" y="0" text-anchor="middle" transform="translate(994 150) rotate(-90)">172</text>
+              <text x="226" y="24" text-anchor="start">R30</text>
+              <text x="44" y="306" text-anchor="middle">A·01</text>
+            </g>
+          </g>
 
           <use href="#logo-letters" class="hero-logo__ink" />
 
@@ -112,58 +155,14 @@
             <path class="acc acc--blue"   pathLength="1" d="M 548 64 H 592 Q 622 64 622 96 V 206 Q 622 236 592 236 H 540" />
             <path class="acc acc--green"  pathLength="1" d="M 470 64 H 488 Q 500 64 500 78 V 236" />
             <path class="acc acc--purple" pathLength="1" d="M 140 64 H 104 Q 92 64 92 76 V 120 H 128" />
-            <!-- the slide trail follows the kid -->
-            <path class="acc acc--trail" id="trail" pathLength="1" d="M 430 236 V 96 Q 430 64 398 64 H 304 Q 274 64 266 94 L 238 200 Q 228 236 190 236 H 176" />
           </g>
 
-          <!-- Little learning worlds inside the letters (built by scenes.js) -->
-          <g id="scenes"></g>
-
-          <!-- Ladder on the ת's right leg -->
-          <g class="ladder" id="ladder" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-            <path d="M 446 222 H 462 M 446 198 H 462 M 446 174 H 462 M 446 150 H 462 M 446 126 H 462 M 446 102 H 462 M 446 78 H 462" />
-            <path d="M 462 236 V 70" />
-          </g>
-
-          <!-- Invisible path the kid actually rides (offset to sit on top of the track) -->
-          <path id="ride" fill="none" stroke="none" d="M 410 55.5 H 304 Q 266 55.5 257.8 92 L 229.8 198 Q 222 227.5 190 227.5 H 166" />
-
-          <!-- Ground sparkles -->
-          <g id="sparkles"></g>
-
-          <!-- The kid -->
-          <g id="kid" class="kid" transform="translate(470 236)">
-            <g id="kidInner">
-              <!-- standing pose (mid-grade girl, ponytail) -->
-              <g class="pose pose--stand" id="poseStand">
-                <path class="kid-leg" d="M -3.2 0 L -1.4 -21 M 3.2 0 L 1.4 -21" />
-                <path class="kid-shoe" d="M -3.2 0 H -7 M 3.2 0 H -0.6" />
-                <path class="kid-arm" id="armL" style="stroke:#f1c9a5" d="M -2.5 -37 L -7 -23" />
-                <path class="kid-neck" style="stroke:#f1c9a5" d="M 0.5 -45 L 0.5 -39" />
-                <rect class="kid-shirt" style="fill:#2a8c87" x="-5.5" y="-40" width="11" height="21" rx="4" />
-                <path class="kid-arm" id="armR" style="stroke:#f1c9a5" d="M 2.5 -37 L 8 -24" />
-                <path class="kid-hair" style="fill:#4a2f22" d="M 4.5 -53.5 Q 12 -51 10 -40 Q 8 -46 4 -49 Z" />
-                <circle class="kid-head" style="fill:#f1c9a5" cx="0" cy="-49" r="6.3" />
-                <path class="kid-hair" style="fill:#4a2f22" d="M -6.6 -48.5 Q -6.8 -57.5 0 -56.8 Q 7.2 -56.6 6.7 -47 Q 4 -52 -1 -52.6 Q -4.5 -52.2 -6.6 -48.5 Z" />
-                <path class="kid-brow" style="stroke:#4a2f22" d="M -4.6 -51.6 L -1.8 -52" />
-                <circle class="kid-eye" cx="-3" cy="-49.6" r="0.85" />
-                <path class="kid-smile" d="M -4.8 -46 Q -3.4 -44.8 -2 -45.8" />
-              </g>
-              <!-- sliding pose: sitting, legs forward (to the left), arms up, ponytail flying -->
-              <g class="pose pose--slide" id="poseSlide">
-                <path class="kid-leg" d="M 2 -2 L -18 -3 L -23 -10" />
-                <path class="kid-shoe" d="M -23 -10 L -26 -12.5" />
-                <path class="kid-neck" style="stroke:#f1c9a5" d="M -0.5 -31 L 0.5 -25" />
-                <rect class="kid-shirt" style="fill:#2a8c87" x="-5.5" y="-26" width="11" height="24" rx="4" />
-                <path class="kid-arm" style="stroke:#f1c9a5" d="M -2 -23 L -8 -38 M 3 -23 L 10 -36" />
-                <path class="kid-hair" style="fill:#4a2f22" d="M 3.5 -40 Q 13 -40 17 -33 Q 10 -34 3 -35 Z" />
-                <circle class="kid-head" style="fill:#f1c9a5" cx="-1" cy="-35" r="6.3" />
-                <path class="kid-hair" style="fill:#4a2f22" d="M -7.6 -34.5 Q -7.8 -43.5 -1 -42.8 Q 6.2 -42.6 5.7 -33 Q 3 -38 -2 -38.6 Q -5.5 -38.2 -7.6 -34.5 Z" />
-                <path class="kid-brow" style="stroke:#4a2f22" d="M -5.6 -38.2 L -2.8 -38.8" />
-                <circle class="kid-eye" cx="-4" cy="-35.6" r="0.85" />
-                <path class="kid-smile" d="M -6 -32 Q -4.2 -30.2 -2.6 -31.6" />
-              </g>
-            </g>
+          <!-- A band of light that "slides" down the ת -->
+          <g class="streak" aria-hidden="true">
+            <path class="streak__glow" id="streakGlow" pathLength="1" filter="url(#glow)" d="M 430 236 V 96 Q 430 64 398 64 H 304 Q 274 64 266 94 L 238 200 Q 228 236 190 236 H 176" />
+            <path class="streak__core" id="streakCore" pathLength="1" d="M 430 236 V 96 Q 430 64 398 64 H 304 Q 274 64 266 94 L 238 200 Q 228 236 190 236 H 176" />
+            <circle class="streak__head" id="streakHead" r="3.2" cx="430" cy="236" />
+            <circle class="streak__flare" id="streakFlare" r="1" cx="176" cy="236" />
           </g>
         </svg>
 
@@ -210,10 +209,6 @@
         <a href="#projects" class="btn btn--primary">לפרויקטים</a>
         <a href="#contact" class="btn btn--ghost">דברו איתי <span class="arrow">←</span></a>
       </div>
-
-      <button class="replay" id="replay" type="button" aria-label="הפעל שוב את המגלשה">
-        <span>עוד פעם!</span>
-      </button>
 
       <a href="#reveal" class="scroll-cue" aria-label="גלילה למטה"><span></span></a>
     </section>
@@ -375,7 +370,6 @@
   </div>
 
   <script src="script.js"></script>
-  <script src="scenes.js"></script>
   <script src="sides.js"></script>
 </body>
 </html>
